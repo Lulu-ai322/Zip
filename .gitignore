@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+env/
+
+# App runtime (recreated on every start)
+uploads/
+compiled/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+*.swp
+
+# Local-only files (Dockerfile is kept for Railway)
+run.sh
+
+# Flask session secret (auto-generated when FLASK_SECRET_KEY isn't set)
+.flask_secret
+

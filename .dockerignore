@@ -1,0 +1,30 @@
+# Runtime artifacts
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/*.pyd
+
+# Build / VCS
+.git
+.gitignore
+.DS_Store
+.vscode
+.idea
+
+# App-generated content (recreated on container start)
+uploads/
+compiled/
+
+# Docker itself
+Dockerfile
+.dockerignore
+
+# Local-only helpers (kept for dev, not needed in image)
+run.sh
+README.md
+
+# Python
+*.egg-info
+.venv
+venv/
+env/
