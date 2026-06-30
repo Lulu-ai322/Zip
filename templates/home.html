@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}AutoJava — Compile Java in your browser{% endblock %}
+{% block description %}Watch an ad, earn tokens, compile and run Java code instantly in your browser. No installs, no setup.{% endblock %}
+{% block page_id %}home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container hero-inner">
+        <h1 class="hero-title">Compile Java. <span class="accent">Earn as you go.</span></h1>
+        <p class="hero-subtitle">
+            A free, browser-based Java compiler. Watch a short ad to earn tokens,
+            then spend them to compile and run real Java code — including multi-file ZIP-to-JAR projects.
+        </p>
+        <div class="hero-actions">
+            <a href="/dashboard" class="btn btn-primary btn-lg">Start coding</a>
+            <a href="/docs" class="btn btn-secondary btn-lg">How it works</a>
+        </div>
+
+        <ul class="hero-stats" aria-label="Key stats">
+            <li><strong>1 token</strong><span>per KB compiled</span></li>
+            <li><strong>+10</strong><span>per ad watched</span></li>
+            <li><strong>+20</strong><span>daily reward</span></li>
+        </ul>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Everything you need to ship Java</h2>
+        <div class="feature-grid">
+            <article class="feature-card">
+                <h3>Single-file compile</h3>
+                <p>Paste code, name your class, hit Run. Tokens are deducted based on file size.</p>
+            </article>
+            <article class="feature-card">
+                <h3>ZIP to JAR</h3>
+                <p>Upload a multi-file project. We compile, package into a runnable JAR, and let you download it.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Token economy</h3>
+                <p>Transparent pricing: 1 token per KB. Daily streak bonuses reward consistent use.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Email notifications</h3>
+                <p>Get a notification when your JAR is ready, with a download link included.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Account history</h3>
+                <p>Every compile, every ad, every token spend is logged. Audit trail included.</p>
+            </article>
+            <article class="feature-card">
+                <h3>Admin tools</h3>
+                <p>Moderators can grant tokens, review abuse signals, and inspect compile history.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2 class="section-title">How it works</h2>
+        <ol class="steps">
+            <li class="step">
+                <span class="step-number">1</span>
+                <h3>Sign in</h3>
+                <p>Use Google, Discord, or a dev login. Get a 5-token welcome bonus.</p>
+            </li>
+            <li class="step">
+                <span class="step-number">2</span>
+                <h3>Watch ads, earn tokens</h3>
+                <p>Each ad gives you +10 tokens. Come back daily for a +20 bonus and grow your streak.</p>
+            </li>
+            <li class="step">
+                <span class="step-number">3</span>
+                <h3>Compile &amp; run</h3>
+                <p>Tokens are deducted based on file size. See the exact cost before you hit Run.</p>
+            </li>
+        </ol>
+    </div>
+</section>
+
+<section class="cta">
+    <div class="container cta-inner">
+        <h2>Ready to compile?</h2>
+        <p>Free to start. No credit card. Ad-supported.</p>
+        <a href="/dashboard" class="btn btn-primary btn-lg">Open the editor</a>
+    </div>
+</section>
+{% endblock %}

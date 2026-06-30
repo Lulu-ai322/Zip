@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard — AutoJava Compiler{% endblock %}
+{% block description %}Write, compile, and run Java in your browser. Spend tokens per KB compiled.{% endblock %}
+{% block page_id %}dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <aside class="dashboard-sidebar" aria-label="File explorer and tools">
+
+        {# ===== File Explorer ===== #}
+        <section class="sidebar-section">
+            <header class="sidebar-header">
+                <h3>Explorer</h3>
+            </header>
+            <button type="button" class="btn btn-ghost btn-block" data-action="new-file">
+                <span class="icon-plus" aria-hidden="true">+</span>
+                New File
+            </button>
+            <ul class="file-list" id="file-list" role="list">
+                <li class="file-item is-active" data-file="Main.java">
+                    <span class="file-icon" aria-hidden="true">J</span>
+                    <span class="file-name">Main.java</span>
+                    <button type="button" class="file-close" aria-label="Close Main.java">×</button>
+                </li>
+            </ul>
+        </section>
+
+        {# ===== Templates ===== #}
+        <section class="sidebar-section">
+            <header class="sidebar-header">
+                <h3>Templates</h3>
+            </header>
+            <label for="template-select" class="visually-hidden">Template</label>
+            <select id="template-select" class="form-input" data-action="load-template">
+                <option value="">Select template…</option>
+                <option value="hello">Hello World</option>
+                <option value="oop">OOP Example</option>
+                <option value="loop">Loop Example</option>
+                <option value="array">Array Example</option>
+                <option value="fileio">File I/O Example</option>
+            </select>
+        </section>
+
+        {# ===== ZIP to JAR ===== #}
+        <section class="sidebar-section">
+            <button type="button" class="btn btn-secondary btn-block" data-action="open-zip-modal">
+                ZIP to JAR
+            </button>
+        </section>
+
+        {# ===== Token Panel ===== #}
+        <section class="sidebar-section token-panel" aria-label="Token balance">
+            <header class="sidebar-header">
+                <h3>Tokens</h3>
+                <span class="token-balance" id="token-balance">—</span>
+            </header>
+            <p class="cost-preview" id="token-cost-preview">
+                Compile cost: <span class="cost-value">— tokens</span>
+            </p>
+            <button type="button" class="btn btn-accent btn-block" id="watch-ad-btn" data-action="watch-ad">
+                <span>Watch Ad</span>
+                <span class="reward-amt">+<span id="ad-reward-amt">10</span></span>
+            </button>
+            <div class="token-msg hidden" id="token-msg" role="status" aria-live="polite"></div>
+        </section>
+
+        {# ===== Daily Reward Panel ===== #}
+        <section class="sidebar-section daily-reward-panel" aria-label="Daily reward">
+            <header class="sidebar-header">
+                <h3>Daily Reward</h3>
+                <span class="streak">
+                    <span class="streak-icon" aria-hidden="true">🔥</span>
+                    <span id="daily-streak">0</span>d
+                </span>
+            </header>
+            <p class="daily-status" id="daily-reward-status">Loading…</p>
+            <button type="button" class="btn btn-reward btn-block" id="daily-reward-btn" data-action="open-daily-reward">
+                <span id="daily-reward-btn-label">Claim Daily</span>
+                <span class="reward-amt">+<span id="daily-reward-amt">20</span></span>
+            </button>
+        </section>
+
+        {# ===== Actions ===== #}
+        <section class="sidebar-section">
+            <button type="button" class="btn btn-success btn-block" data-action="run-code">
+                ▶ Run (Ctrl+Enter)
+            </button>
+        </section>
+    </aside>
+
+    {# ===== Main Editor Area ===== #}
+    <section class="dashboard-main" aria-label="Code editor">
+
+        {# Tabs #}
+        <nav class="editor-tabs" id="tabs" aria-label="Open files">
+            <div class="tab is-active" data-tab="Main.java">
+                <span class="tab-icon" aria-hidden="true">J</span>
+                <span class="tab-name">Main.java</span>
+                <button type="button" class="tab-close" aria-label="Close tab">×</button>
+            </div>
+        </nav>
+
+        {# Editor #}
+        <div class="editor-container" id="editor-container" role="textbox" aria-label="Java source code editor"></div>
+
+        {# Output Panel #}
+        <section class="output-panel" aria-label="Program output">
+            <header class="output-header">
+                <div class="output-title-group">
+                    <h3>Output</h3>
+                    <label class="auto-run-toggle">
+                        <input type="checkbox" id="auto-run" data-action="toggle-auto-run">
+                        Auto Run
+                    </label>
+                </div>
+                <div class="output-actions">
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="clear-output">Clear</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-action="download-output">Save</button>
+                </div>
+            </header>
+            <pre class="output-body" id="output-panel" aria-live="polite"></pre>
+        </section>
+    </section>
+</div>
+
+{# ============== Modals ============== #}
+
+{# ZIP to JAR modal #}
+<div class="modal" id="zip-modal" role="dialog" aria-modal="true" aria-labelledby="zip-modal-title" hidden>
+    <div class="modal-backdrop" data-action="close-zip-modal"></div>
+    <div class="modal-card">
+        <header class="modal-header">
+            <h2 id="zip-modal-title">ZIP to JAR Converter</h2>
+            <button type="button" class="modal-close" data-action="close-zip-modal" aria-label="Close">×</button>
+        </header>
+
+        <div class="modal-body">
+            <div class="drop-zone" id="drop-zone">
+                <p class="drop-zone-primary">Drag &amp; drop ZIP file here</p>
+                <p class="drop-zone-secondary">or</p>
+                <input type="file" id="zip-input" accept=".zip" class="visually-hidden">
+                <button type="button" class="btn btn-link" data-action="browse-zip">Browse Files</button>
+            </div>
+
+            <div class="zip-status hidden" id="zip-status">
+                <div class="status-row">
+                    <span class="loader" id="zip-loader" aria-hidden="true"></span>
+                    <span id="zip-status-text">Converting…</span>
+                </div>
+                <pre class="zip-result hidden" id="zip-result"></pre>
+            </div>
+        </div>
+
+        <footer class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-action="close-zip-modal">Close</button>
+            <button type="button" class="btn btn-success hidden" id="download-jar-btn" data-action="download-jar">
+                Download JAR
+            </button>
+        </footer>
+    </div>
+</div>
+
+{# Daily reward ad modal #}
+<div class="modal" id="daily-ad-modal" role="dialog" aria-modal="true" aria-labelledby="daily-ad-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+        <header class="modal-header">
+            <h2 id="daily-ad-title">Watch Ad for Daily Reward</h2>
+            <button type="button" class="modal-close" data-action="close-daily-modal" aria-label="Close">×</button>
+        </header>
+
+        <div class="modal-body">
+            <div class="ad-stage" id="daily-ad-content">
+                <div class="ad-spinner" id="daily-ad-spinner" aria-hidden="true">
+                    <span class="spinner"></span>
+                </div>
+                <p class="ad-label">Sponsored message</p>
+                <p class="ad-sublabel">Watch this short ad to claim your daily reward.</p>
+                <p class="ad-countdown">
+                    <span id="daily-ad-countdown">15</span>s
+                </p>
+                <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                    <div class="progress-fill" id="daily-ad-progress"></div>
+                </div>
+            </div>
+            <p class="ad-hint" id="daily-ad-hint">
+                Don't close this window — your reward will be lost.
+            </p>
+        </div>
+
+        <footer class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-action="close-daily-modal">Cancel</button>
+            <button type="button" class="btn btn-success" id="daily-ad-claim-btn" data-action="claim-daily" disabled>
+                Claim <span id="daily-ad-reward-amt">20</span> Tokens
+            </button>
+        </footer>
+    </div>
+</div>
+
+{# Ad blocker warning modal #}
+<div class="modal modal-warning" id="adblock-modal" role="dialog" aria-modal="true" aria-labelledby="adblock-title" hidden>
+    <div class="modal-backdrop"></div>
+    <div class="modal-card">
+        <header class="modal-header">
+            <h2 id="adblock-title">Ad Blocker Detected</h2>
+        </header>
+
+        <div class="modal-body">
+            <p class="warning-text">
+                We noticed you're using an ad blocker. This app is free because
+                ads pay for the compilation servers.
+            </p>
+            <p>To keep earning tokens, please:</p>
+            <ul class="instructions">
+                <li>Whitelist <code class="host-name">{{ request.host }}</code> in your ad blocker</li>
+                <li>Or pause / disable your ad blocker on this site</li>
+                <li>Then reload the page</li>
+            </ul>
+            <p class="muted small">
+                Detection signals: <code id="adblock-signals">—</code>
+            </p>
+        </div>
+
+        <footer class="modal-footer">
+            <button type="button" class="btn btn-ghost" data-action="dismiss-adblock-modal">Dismiss</button>
+            <button type="button" class="btn btn-primary" data-action="retry-adblock-check">
+                I've disabled it — retry
+            </button>
+        </footer>
+    </div>
+</div>
+
+{# Ad blocker banner #}
+<aside class="adblock-banner hidden" id="adblock-banner" role="status">
+    <p>
+        <span class="banner-icon" aria-hidden="true">⚠</span>
+        <strong>Ad blocker active</strong> — you can compile but cannot earn new tokens.
+    </p>
+    <button type="button" class="banner-close" data-action="dismiss-adblock-banner" aria-label="Dismiss">×</button>
+</aside>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/adblock_detect.js') }}" defer></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}

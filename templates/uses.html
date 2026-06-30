@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+
+{% block title %}Use cases — AutoJava{% endblock %}
+{% block description %}See how AutoJava fits into different workflows.{% endblock %}
+{% block page_id %}uses{% endblock %}
+
+{% block content %}
+<section class="uses-page">
+    <div class="container">
+        <header class="uses-header">
+            <h1>Built for the way you actually work</h1>
+            <p class="muted">Whether you're a student, teacher, or working developer — AutoJava fits in.</p>
+        </header>
+
+        <div class="use-grid">
+
+            <article class="use-card">
+                <h2>Students</h2>
+                <p>
+                    Learn Java without installing a JDK. Open your laptop in class, hit
+                    the dashboard, and start coding. Tokens earned from a single ad are
+                    enough for dozens of small exercises.
+                </p>
+                <ul class="use-points">
+                    <li>No environment setup</li>
+                    <li>Works on Chromebooks</li>
+                    <li>Free for coursework</li>
+                </ul>
+            </article>
+
+            <article class="use-card">
+                <h2>Teachers</h2>
+                <p>
+                    Run live coding demos without worrying about student machines. Share
+                    your screen, compile together, hand out exercises by ZIP.
+                </p>
+                <ul class="use-points">
+                    <li>Live classroom demos</li>
+                    <li>Distribute starter ZIPs</li>
+                    <li>Auto-graded via compile history</li>
+                </ul>
+            </article>
+
+            <article class="use-card">
+                <h2>Hobbyists</h2>
+                <p>
+                    Quick experiments without the JDK tax. Test an idea, throw it away,
+                    try another — all from a browser tab.
+                </p>
+                <ul class="use-points">
+                    <li>Zero install</li>
+                    <li>Multi-file ZIP support</li>
+                    <li>Downloadable JARs</li>
+                </ul>
+            </article>
+
+            <article class="use-card">
+                <h2>Interview prep</h2>
+                <p>
+                    Whiteboard-style algorithm practice with real compilation feedback.
+                    Share your JAR or compile history as proof of work.
+                </p>
+                <ul class="use-points">
+                    <li>Instant compile + run</li>
+                    <li>Time-boxed exercises</li>
+                    <li>Public shareable sessions</li>
+                </ul>
+            </article>
+
+            <article class="use-card">
+                <h2>Code review</h2>
+                <p>
+                    Reviewers can paste a snippet and run it immediately. No "works on my
+                    machine" — just a reproducible session ID.
+                </p>
+                <ul class="use-points">
+                    <li>Reproducible sessions</li>
+                    <li>Compile history audit</li>
+                    <li>Per-user rate limits</li>
+                </ul>
+            </article>
+
+            <article class="use-card">
+                <h2>CI prototyping</h2>
+                <p>
+                    Want to test a build pipeline without setting up Jenkins? Drop your
+                    ZIP, get a JAR, run it.
+                </p>
+                <ul class="use-points">
+                    <li>REST API access</li>
+                    <li>Build artifacts (JAR)</li>
+                    <li>Webhook notifications</li>
+                </ul>
+            </article>
+        </div>
+    </div>
+</section>
+{% endblock %}

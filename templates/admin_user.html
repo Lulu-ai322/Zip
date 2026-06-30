@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}User {{ target_user.email }} — Admin{% endblock %}
+{% block page_id %}admin-user{% endblock %}
+
+{% block content %}
+<section class="admin-user-page">
+    <div class="container">
+
+        <header class="page-header">
+            <a href="/admin" class="btn btn-ghost">← Back to admin</a>
+        </header>
+
+        {# ===== User Identity ===== #}
+        <section class="card">
+            <header class="card-header">
+                <h1>{{ target_user.name or target_user.email }}</h1>
+                <p class="muted">{{ target_user.email }}</p>
+            </header>
+
+            <dl class="detail-list">
+                <div><dt>User ID</dt><dd>{{ target_user.id }}</dd></div>
+                <div><dt>Provider</dt><dd>{{ target_user.provider }}</dd></div>
+                <div><dt>Created</dt><dd>{{ target_user.created_at | int }}</dd></div>
+                <div><dt>Last seen</dt><dd>{{ target_user.last_seen_at | int }}</dd></div>
+                <div><dt>Admin</dt><dd>{{ 'yes' if target_user.is_admin else 'no' }}</dd></div>
+                <div><dt>Blocked</dt><dd>{{ 'yes' if target_user.is_blocked else 'no' }}</dd></div>
+            </dl>
+
+            <form method="post" action="/admin/users/{{ target_user.id }}/toggle-block" class="inline-form">
+                <button type="submit" class="btn btn-warning">
+                    {% if target_user.is_blocked %}Unblock user{% else %}Block user{% endif %}
+                </button>
+            </form>
+        </section>
+
+        {# ===== Token Balance ===== #}
+        <section class="card">
+            <header class="card-header">
+                <h2>Tokens</h2>
+            </header>
+            <dl class="detail-list">
+                <div><dt>Balance</dt><dd>{{ balance.balance }}</dd></div>
+                <div><dt>Lifetime earned</dt><dd>{{ balance.lifetime_earned }}</dd></div>
+                <div><dt>Lifetime spent</dt><dd>{{ balance.lifetime_spent }}</dd></div>
+            </dl>
+        </section>
+
+        {# ===== Token History ===== #}
+        <section class="card">
+            <header class="card-header">
+                <h2>Token history</h2>
+            </header>
+            {% if token_history %}
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>When</th><th>Reason</th><th>Delta</th><th>Balance</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for h in token_history %}
+                                <tr>
+                                    <td>{{ h.created_at | int }}</td>
+                                    <td>{{ h.reason }}</td>
+                                    <td>{{ '%+d' % h.delta }}</td>
+                                    <td>{{ h.balance_after }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-state">No token activity.</p>
+            {% endif %}
+        </section>
+
+        {# ===== Compile History ===== #}
+        <section class="card">
+            <header class="card-header">
+                <h2>Compile history</h2>
+            </header>
+            {% if compile_history %}
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr><th>When</th><th>Class</th><th>Size</th><th>Result</th></tr>
+                        </thead>
+                        <tbody>
+                            {% for c in compile_history %}
+                                <tr>
+                                    <td>{{ c.created_at | int }}</td>
+                                    <td><code>{{ c.class_name }}</code></td>
+                                    <td>{{ c.code_size }} B</td>
+                                    <td>{{ 'success' if c.success else c.error_kind }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="empty-state">No compiles.</p>
+            {% endif %}
+        </section>
+    </div>
+</section>
+{% endblock %}

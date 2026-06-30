@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Docs — AutoJava{% endblock %}
+{% block description %}Documentation for the AutoJava compiler and token system.{% endblock %}
+{% block page_id %}docs{% endblock %}
+
+{% block content %}
+<section class="docs-page">
+    <div class="container docs-container">
+
+        {# ===== Sidebar TOC ===== #}
+        <aside class="docs-toc" aria-label="Documentation navigation">
+            <h2>Contents</h2>
+            <nav>
+                <ul>
+                    <li><a href="#getting-started">Getting started</a></li>
+                    <li><a href="#tokens">Token system</a></li>
+                    <li><a href="#daily-reward">Daily reward</a></li>
+                    <li><a href="#compile">Compiling code</a></li>
+                    <li><a href="#zip-to-jar">ZIP to JAR</a></li>
+                    <li><a href="#adblock">Ad blocker policy</a></li>
+                    <li><a href="#api">API reference</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        {# ===== Content ===== #}
+        <article class="docs-content">
+
+            <header class="docs-header">
+                <h1>Documentation</h1>
+                <p class="muted">Everything you need to use AutoJava effectively.</p>
+            </header>
+
+            <section id="getting-started" class="doc-section">
+                <h2>Getting started</h2>
+                <ol>
+                    <li>Sign in with Google, Discord, or the dev login.</li>
+                    <li>You'll receive a 5-token signup bonus automatically.</li>
+                    <li>Open the <a href="/dashboard">Dashboard</a> to start writing Java.</li>
+                </ol>
+            </section>
+
+            <section id="tokens" class="doc-section">
+                <h2>Token system</h2>
+                <p>
+                    Tokens are the in-app currency. You spend them to compile code, and earn them by
+                    watching ads. The pricing formula is simple:
+                </p>
+                <pre class="code-block"><code>tokens_required = ceil(source_size_bytes / 1024)</code></pre>
+                <p>So 1 KB of source = 1 token, 10 KB = 10 tokens, and so on.</p>
+                <h3>Earning tokens</h3>
+                <ul>
+                    <li><strong>+5</strong> — signup bonus (one time)</li>
+                    <li><strong>+10</strong> — each ad watched (30s cooldown)</li>
+                    <li><strong>+20</strong> — daily reward (one per ~20h)</li>
+                </ul>
+            </section>
+
+            <section id="daily-reward" class="doc-section">
+                <h2>Daily reward</h2>
+                <p>
+                    Visit the dashboard once per day, click "Claim Daily", watch the full ad
+                    (15 seconds), and you'll receive <strong>+20 tokens</strong>.
+                </p>
+                <p>
+                    Build a streak by claiming on consecutive days. Streaks give you bragging
+                    rights (and admins can see your streak).
+                </p>
+            </section>
+
+            <section id="compile" class="doc-section">
+                <h2>Compiling code</h2>
+                <ol>
+                    <li>Write Java code in the editor (or pick a template).</li>
+                    <li>The cost preview shows tokens required for the current file.</li>
+                    <li>Hit <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or click Run.</li>
+                    <li>Output appears in the panel below.</li>
+                </ol>
+                <h3>Limits</h3>
+                <ul>
+                    <li>Single-file source: 200 KB max</li>
+                    <li>Execution timeout: 30 seconds</li>
+                    <li>Memory limit: 256 MB (configurable)</li>
+                </ul>
+            </section>
+
+            <section id="zip-to-jar" class="doc-section">
+                <h2>ZIP to JAR</h2>
+                <p>
+                    For multi-file projects, drag a ZIP into the sidebar. We'll extract,
+                    compile all <code>.java</code> files together, package a JAR with a
+                    <code>Main-Class</code> manifest, and let you download it.
+                </p>
+                <h3>ZIP rules</h3>
+                <ul>
+                    <li>Max upload size: 16 MB</li>
+                    <li>Compression ratio limit enforced (anti-zip-bomb)</li>
+                    <li>Symlinks and path traversal blocked</li>
+                </ul>
+            </section>
+
+            <section id="adblock" class="doc-section">
+                <h2>Ad blocker policy</h2>
+                <p>
+                    AutoJava is ad-supported. If we detect an ad blocker:
+                </p>
+                <ul>
+                    <li>Compiling still works using existing tokens.</li>
+                    <li>You can't earn new tokens until you disable the blocker.</li>
+                    <li>Re-run detection after disabling to clear the warning.</li>
+                </ul>
+            </section>
+
+            <section id="api" class="doc-section">
+                <h2>API reference</h2>
+                <p>All endpoints are JSON and require an authenticated session cookie.</p>
+                <h3>Tokens</h3>
+                <ul class="api-list">
+                    <li><code>GET  /api/tokens/balance</code> — current balance + config</li>
+                    <li><code>POST /api/tokens/quote</code> — quote cost for a code size</li>
+                    <li><code>POST /api/tokens/earn</code> — credit ad reward</li>
+                    <li><code>GET  /api/tokens/history</code> — last 50 events</li>
+                </ul>
+                <h3>Daily reward</h3>
+                <ul class="api-list">
+                    <li><code>GET  /api/tokens/daily-reward/status</code></li>
+                    <li><code>POST /api/tokens/daily-reward/start</code></li>
+                    <li><code>POST /api/tokens/daily-reward/claim</code></li>
+                </ul>
+                <h3>Compile</h3>
+                <ul class="api-list">
+                    <li><code>POST /api/compile</code> — single file</li>
+                    <li><code>POST /api/zip-to-jar</code> — multi-file ZIP</li>
+                    <li><code>GET  /api/download-jar/&lt;session_id&gt;</code></li>
+                </ul>
+            </section>
+        </article>
+    </div>
+</section>
+{% endblock %}

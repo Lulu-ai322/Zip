@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Inbox — AutoJava Mail{% endblock %}
+{% block description %}Your AutoJava mailbox.{% endblock %}
+{% block page_id %}email-inbox{% endblock %}
+
+{% block content %}
+<section class="inbox-page">
+    <div class="container">
+
+        <header class="inbox-header">
+            <h1>Inbox</h1>
+            <a href="/email/compose" class="btn btn-primary">Compose</a>
+        </header>
+
+        <form method="get" action="/email/inbox" class="inbox-search">
+            <label for="inbox-q" class="visually-hidden">Search</label>
+            <input type="search" id="inbox-q" name="q" class="form-input" placeholder="Search mail…" value="{{ q or '' }}">
+            <button type="submit" class="btn btn-secondary">Search</button>
+        </form>
+
+        {% if messages %}
+            <ul class="message-list" role="list">
+                {% for m in messages %}
+                    <li class="message-item {% if not m.is_read %}is-unread{% endif %}">
+                        <a href="/email/message/{{ m.id }}" class="message-link">
+                            <span class="message-from">{{ m.from_addr }}</span>
+                            <span class="message-subject">{{ m.subject }}</span>
+                            <span class="message-preview">{{ m.preview }}</span>
+                            <time class="message-time" datetime="{{ m.received_at }}">{{ m.received_at | int }}</time>
+                        </a>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="empty-state-large">
+                <p>No mail yet.</p>
+                <a href="/email/compose" class="btn btn-primary">Write your first message</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

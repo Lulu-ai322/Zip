@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}About — AutoJava{% endblock %}
+{% block description %}The story behind AutoJava and how to reach us.{% endblock %}
+{% block page_id %}about{% endblock %}
+
+{% block content %}
+<section class="about-page">
+
+    {# ===== Hero ===== #}
+    <header class="about-hero">
+        <div class="container">
+            <h1>About AutoJava</h1>
+            <p class="lead">
+                We believe every student deserves a compiler that just works — no installs,
+                no environment setup, no credit card. So we built one.
+            </p>
+        </div>
+    </header>
+
+    {# ===== Mission ===== #}
+    <section class="about-section">
+        <div class="container narrow">
+            <h2>Our mission</h2>
+            <p>
+                AutoJava is a free, browser-based Java compiler funded by ads. Students
+                watch a short video, earn tokens, and compile real Java code in seconds.
+                Teachers use it for in-class exercises. Hobbyists use it for quick
+                experiments without polluting their machine with a JDK install.
+            </p>
+            <p>
+                We're a tiny team of educators and engineers who got tired of explaining
+                <code>JAVA_HOME</code> to beginners.
+            </p>
+        </div>
+    </section>
+
+    {# ===== Team ===== #}
+    <section class="about-section">
+        <div class="container">
+            <h2>The team</h2>
+            <ul class="team-grid">
+                <li class="team-card">
+                    <h3>Founder &amp; Engineer</h3>
+                    <p>Built the original compiler backend and token economy.</p>
+                </li>
+                <li class="team-card">
+                    <h3>Curriculum Lead</h3>
+                    <p>Designs templates, exercises, and student onboarding.</p>
+                </li>
+                <li class="team-card">
+                    <h3>Infrastructure</h3>
+                    <p>Keeps the compilation servers fast and the JAR pipelines healthy.</p>
+                </li>
+                <li class="team-card">
+                    <h3>Community</h3>
+                    <p>Runs the Discord, triages feedback, ships product updates.</p>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    {# ===== Contact ===== #}
+    <section class="about-section">
+        <div class="container narrow">
+            <h2>Get in touch</h2>
+            <form method="post" action="/about/contact" class="contact-form">
+                <label class="form-label" for="contact-email">Your email</label>
+                <input type="email" id="contact-email" name="email" class="form-input" required>
+
+                <label class="form-label" for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" class="form-input" required>
+
+                <label class="form-label" for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" class="form-input" rows="6" required></textarea>
+
+                <button type="submit" class="btn btn-primary">Send message</button>
+            </form>
+        </div>
+    </section>
+</section>
+{% endblock %}

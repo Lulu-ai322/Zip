@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Compose — AutoJava Mail{% endblock %}
+{% block page_id %}email-compose{% endblock %}
+
+{% block content %}
+<section class="compose-page">
+    <div class="container narrow">
+        <header class="compose-header">
+            <h1>New message</h1>
+            <a href="/email/inbox" class="btn btn-ghost">Back to inbox</a>
+        </header>
+
+        <form method="post" action="/email/send" class="compose-form">
+            <label class="form-label" for="email-to">To</label>
+            <input type="email" id="email-to" name="to" class="form-input" required>
+
+            <label class="form-label" for="email-subject">Subject</label>
+            <input type="text" id="email-subject" name="subject" class="form-input" required>
+
+            <label class="form-label" for="email-body">Message</label>
+            <textarea id="email-body" name="body" class="form-input" rows="12" required></textarea>
+
+            <div class="compose-actions">
+                <button type="submit" class="btn btn-primary">Send</button>
+                <button type="button" class="btn btn-ghost" data-action="save-draft">Save draft</button>
+                <button type="button" class="btn btn-ghost" data-action="discard">Discard</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

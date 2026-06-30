@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block title %}Account — AutoJava{% endblock %}
+{% block description %}Your profile, token balance, and activity history.{% endblock %}
+{% block page_id %}account{% endblock %}
+
+{% block content %}
+<section class="account-page">
+    <div class="container">
+
+        {# ===== Profile Header ===== #}
+        <header class="account-header">
+            <img src="{{ user.picture }}" alt="" class="avatar avatar-lg" loading="lazy">
+            <div class="account-identity">
+                <h1>{{ user.name or 'Unnamed user' }}</h1>
+                <p class="muted">{{ user.email }}</p>
+                <p class="muted small">
+                    Member since {{ user.created_at | int }}
+                    {% if user.is_admin %}<span class="badge badge-admin">Admin</span>{% endif %}
+                    {% if user.is_blocked %}<span class="badge badge-blocked">Blocked</span>{% endif %}
+                </p>
+            </div>
+            <form method="post" action="/logout" class="account-logout">
+                <button type="submit" class="btn btn-ghost">Logout</button>
+            </form>
+        </header>
+
+        <div class="account-grid">
+
+            {# ===== Token Balance Card ===== #}
+            <section class="card balance-card" aria-label="Token balance">
+                <header class="card-header">
+                    <h2>Token balance</h2>
+                </header>
+                <div class="balance-display">
+                    <span class="balance-amount" id="token-balance">{{ balance.balance }}</span>
+                    <span class="balance-label">tokens</span>
+                </div>
+                <dl class="balance-stats">
+                    <div>
+                        <dt>Lifetime earned</dt>
+                        <dd>{{ balance.lifetime_earned }}</dd>
+                    </div>
+                    <div>
+                        <dt>Lifetime spent</dt>
+                        <dd>{{ balance.lifetime_spent }}</dd>
+                    </div>
+                    <div>
+                        <dt>Daily streak</dt>
+                        <dd>{{ streak }} days 🔥</dd>
+                    </div>
+                </dl>
+                <div class="balance-actions">
+                    <a href="/dashboard" class="btn btn-primary btn-block">Use tokens</a>
+                </div>
+            </section>
+
+            {# ===== Notification Preferences ===== #}
+            <section class="card prefs-card" aria-label="Notification preferences">
+                <header class="card-header">
+                    <h2>Notifications</h2>
+                </header>
+                <form method="post" action="/account/preferences" class="prefs-form">
+                    <label class="pref-row">
+                        <input type="checkbox" name="jar_ready" {% if prefs.jar_ready %}checked{% endif %}>
+                        <span>Email me when my JAR is ready</span>
+                    </label>
+                    <label class="pref-row">
+                        <input type="checkbox" name="weekly_summary" {% if prefs.weekly_summary %}checked{% endif %}>
+                        <span>Weekly summary email</span>
+                    </label>
+                    <label class="pref-row">
+                        <input type="checkbox" name="product_updates" {% if prefs.product_updates %}checked{% endif %}>
+                        <span>Product updates &amp; news</span>
+                    </label>
+                    <button type="submit" class="btn btn-secondary">Save preferences</button>
+                </form>
+            </section>
+
+            {# ===== Activity History ===== #}
+            <section class="card history-card" aria-label="Token transaction history">
+                <header class="card-header">
+                    <h2>Recent activity</h2>
+                    <p class="muted small">Last 50 events</p>
+                </header>
+
+                {% if history %}
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">When</th>
+                                    <th scope="col">Reason</th>
+                                    <th scope="col">Delta</th>
+                                    <th scope="col">Balance</th>
+                                    <th scope="col">Size</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for h in history %}
+                                    <tr>
+                                        <td><time datetime="{{ h.created_at }}">{{ h.created_at | int }}</time></td>
+                                        <td>{{ h.reason }}</td>
+                                        <td class="delta delta-{{ 'positive' if h.delta > 0 else 'negative' }}">
+                                            {{ '%+d' % h.delta }}
+                                        </td>
+                                        <td>{{ h.balance_after }}</td>
+                                        <td>
+                                            {% if h.code_size_bytes %}
+                                                {{ h.code_size_bytes }} B
+                                            {% else %}
+                                                —
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="empty-state">No activity yet. Start by <a href="/dashboard">compiling some code</a>.</p>
+                {% endif %}
+            </section>
+
+            {# ===== Compile History ===== #}
+            <section class="card compile-history-card" aria-label="Compile history">
+                <header class="card-header">
+                    <h2>Compile history</h2>
+                </header>
+                {% if compile_history %}
+                    <div class="table-wrap">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">When</th>
+                                    <th scope="col">Class</th>
+                                    <th scope="col">Kind</th>
+                                    <th scope="col">Size</th>
+                                    <th scope="col">Duration</th>
+                                    <th scope="col">Result</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for c in compile_history %}
+                                    <tr>
+                                        <td>{{ c.created_at | int }}</td>
+                                        <td><code>{{ c.class_name }}</code></td>
+                                        <td>{{ c.kind }}</td>
+                                        <td>{{ c.code_size }} B</td>
+                                        <td>{{ c.duration_ms }} ms</td>
+                                        <td>
+                                            {% if c.success %}
+                                                <span class="badge badge-success">success</span>
+                                            {% else %}
+                                                <span class="badge badge-error">{{ c.error_kind or 'failed' }}</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <p class="empty-state">No compiles yet.</p>
+                {% endif %}
+            </section>
+
+            {# ===== Danger Zone ===== #}
+            <section class="card danger-card" aria-label="Account actions">
+                <header class="card-header">
+                    <h2>Account actions</h2>
+                </header>
+                <p class="muted">Need help? Reach out via the contact form on the <a href="/about">About</a> page.</p>
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}

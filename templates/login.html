@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Sign in — AutoJava{% endblock %}
+{% block description %}Sign in with Google, Discord, or a developer login.{% endblock %}
+{% block page_id %}login{% endblock %}
+
+{% block content %}
+<section class="auth-page">
+    <div class="container auth-container">
+        <div class="auth-card">
+            <header class="auth-header">
+                <h1>Welcome back</h1>
+                <p class="muted">Sign in to start earning tokens and compiling Java.</p>
+            </header>
+
+            <div class="auth-providers">
+                <a href="/auth/google" class="btn btn-provider btn-google">
+                    <span class="provider-mark" aria-hidden="true">G</span>
+                    <span>Continue with Google</span>
+                </a>
+                <a href="/auth/discord" class="btn btn-provider btn-discord">
+                    <span class="provider-mark" aria-hidden="true">D</span>
+                    <span>Continue with Discord</span>
+                </a>
+            </div>
+
+            <div class="auth-divider">
+                <span>or</span>
+            </div>
+
+            <form method="post" action="/auth/dev-login" class="auth-form">
+                <label for="dev-email" class="form-label">Developer login</label>
+                <input
+                    type="email"
+                    id="dev-email"
+                    name="email"
+                    class="form-input"
+                    placeholder="you@example.com"
+                    required>
+                <button type="submit" class="btn btn-secondary btn-block">
+                    Sign in with email
+                </button>
+                <p class="form-hint muted">
+                    Dev login is enabled in non-production environments only.
+                </p>
+            </form>
+
+            <footer class="auth-footer">
+                <p class="muted">
+                    By continuing you agree to receive a one-time signup bonus
+                    and accept the token-based usage model.
+                </p>
+            </footer>
+        </div>
+
+        <aside class="auth-side">
+            <h2>New here?</h2>
+            <ul class="benefits-list">
+                <li>+5 tokens welcome bonus</li>
+                <li>+10 tokens per ad watched</li>
+                <li>+20 daily reward with streak</li>
+                <li>1 token per KB compiled</li>
+            </ul>
+            <a href="/" class="btn btn-ghost btn-block">Back to home</a>
+        </aside>
+    </div>
+</section>
+{% endblock %}

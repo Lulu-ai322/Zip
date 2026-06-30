@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+
+{% block title %}Admin — AutoJava{% endblock %}
+{% block description %}Administrative dashboard for user management and metrics.{% endblock %}
+{% block page_id %}admin{% endblock %}
+
+{% block content %}
+<section class="admin-page">
+    <div class="container">
+
+        <header class="admin-header">
+            <h1>Admin dashboard</h1>
+            <p class="muted">Restricted area — admins only.</p>
+        </header>
+
+        {# ===== Stats Cards ===== #}
+        <section class="stats-grid" aria-label="Global stats">
+            <article class="stat-card">
+                <h2>Users</h2>
+                <p class="stat-value">{{ stats.users }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Total compiles</h2>
+                <p class="stat-value">{{ stats.compiles }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Successful</h2>
+                <p class="stat-value">{{ stats.successes }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Timeouts</h2>
+                <p class="stat-value">{{ stats.timeouts }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>ZIP abuse</h2>
+                <p class="stat-value">{{ stats.zip_abuses }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Tokens earned</h2>
+                <p class="stat-value">{{ stats.tokens_earned or 0 }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Tokens spent</h2>
+                <p class="stat-value">{{ stats.tokens_spent or 0 }}</p>
+            </article>
+            <article class="stat-card">
+                <h2>Daily rewards claimed</h2>
+                <p class="stat-value">{{ stats.daily_rewards or 0 }}</p>
+            </article>
+        </section>
+
+        <div class="admin-grid">
+
+            {# ===== Token Grant Tool ===== #}
+            <section class="card" aria-label="Token grant tool">
+                <header class="card-header">
+                    <h2>Grant tokens</h2>
+                </header>
+                <form id="grant-form" class="form-stack">
+                    <label class="form-label" for="grant-email">User email</label>
+                    <input type="email" id="grant-email" name="email" class="form-input" required>
+
+                    <label class="form-label" for="grant-amount">Amount (negative to deduct)</label>
+                    <input type="number" id="grant-amount" name="amount" class="form-input" value="50" required>
+
+                    <label class="form-label" for="grant-note">Note (optional)</label>
+                    <input type="text" id="grant-note" name="note" class="form-input" placeholder="Reason">
+
+                    <button type="submit" class="btn btn-primary">Grant tokens</button>
+                    <p class="form-result" id="grant-result" role="status"></p>
+                </form>
+            </section>
+
+            {# ===== Users Table ===== #}
+            <section class="card users-card" aria-label="Users">
+                <header class="card-header">
+                    <h2>Users</h2>
+                    <p class="muted small">{{ users | length }} total</p>
+                </header>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Name</th>
+                                <th>Provider</th>
+                                <th>Role</th>
+                                <th>Last seen</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for u in users %}
+                                <tr>
+                                    <td>{{ u.email }}</td>
+                                    <td>{{ u.name }}</td>
+                                    <td>{{ u.provider }}</td>
+                                    <td>
+                                        {% if u.is_admin %}<span class="badge badge-admin">admin</span>{% endif %}
+                                        {% if u.is_blocked %}<span class="badge badge-blocked">blocked</span>{% endif %}
+                                    </td>
+                                    <td>{{ u.last_seen_at | int }}</td>
+                                    <td>
+                                        <a href="/admin/users/{{ u.id }}" class="btn btn-link btn-sm">View</a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            {# ===== Compile History ===== #}
+            <section class="card" aria-label="Recent compiles">
+                <header class="card-header">
+                    <h2>Recent compiles</h2>
+                </header>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>When</th>
+                                <th>User</th>
+                                <th>Class</th>
+                                <th>Size</th>
+                                <th>Duration</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for c in recent_compiles %}
+                                <tr>
+                                    <td>{{ c.created_at | int }}</td>
+                                    <td>{{ c.user_email }}</td>
+                                    <td><code>{{ c.class_name }}</code></td>
+                                    <td>{{ c.code_size }} B</td>
+                                    <td>{{ c.duration_ms }} ms</td>
+                                    <td>
+                                        {% if c.success %}
+                                            <span class="badge badge-success">success</span>
+                                        {% else %}
+                                            <span class="badge badge-error">{{ c.error_kind }}</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            {# ===== Adblock Signals ===== #}
+            <section class="card" aria-label="Adblock signals">
+                <header class="card-header">
+                    <h2>Adblock signals</h2>
+                    <p class="muted small">Users with active blockers</p>
+                </header>
+                {% if adblock_users %}
+                    <ul class="signal-list">
+                        {% for s in adblock_users %}
+                            <li>
+                                <strong>{{ s.email }}</strong>
+                                <span class="muted small">— {{ s.signal_count }} signal{{ 's' if s.signal_count != 1 else '' }}</span>
+                                <span class="muted small">(last {{ s.last_signal | int }})</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="empty-state">No active adblock signals. 🎉</p>
+                {% endif %}
+            </section>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+{% endblock %}
