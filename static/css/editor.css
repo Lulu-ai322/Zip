@@ -1,0 +1,108 @@
+/* Dashboard-specific styles for the Monaco editor experience */
+
+:root {
+    --bg-dark: #1e1e1e;
+    --bg-light: #ffffff;
+    --sidebar-dark: #252526;
+    --sidebar-light: #f3f4f6;
+}
+
+.dashboard-body {
+    overflow: hidden;
+}
+
+#editor-container {
+    height: calc(100vh - 200px);
+}
+
+.resizable-panel {
+    resize: vertical;
+    overflow: auto;
+}
+
+.tab-active {
+    background: #3c3c3c;
+    color: #fff;
+    border-top: 2px solid #007acc;
+}
+
+.tab-inactive {
+    background: #2d2d2d;
+    color: #969696;
+}
+
+.light .tab-active {
+    background: #ffffff;
+    color: #333;
+    border-top: 2px solid #007acc;
+}
+
+.light .tab-inactive {
+    background: #ececec;
+    color: #666;
+}
+
+.output-line {
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.error-line {
+    color: #f48771;
+}
+
+.success-line {
+    color: #4ec9b0;
+}
+
+.loader {
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #007acc;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: editor-spin 1s linear infinite;
+}
+
+@keyframes editor-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.drop-zone {
+    border: 2px dashed #4a5568;
+    transition: all 0.3s ease;
+}
+
+.drop-zone.dragover {
+    border-color: #007acc;
+    background: rgba(0, 122, 204, 0.1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #4a4a4a;
+}
+
+.light ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+.light ::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+}
